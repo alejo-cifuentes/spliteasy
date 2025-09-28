@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Split Fácil</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<header>
+  <h1>Split Fácil</h1>
+  <p>Divide gastos, calcula balances y genera enlaces de pago</p>
+</header>
+
+<main>
+<section class="panel">
+  <h2>Grupo</h2>
+  <div class="row">
+    <input id="g-name" placeholder="Nombre del grupo" maxlength="80"/>
+    <input id="g-currency" placeholder="Moneda (p. ej. COP)" maxlength="10"/>
+    <button onclick="createGroup()">Crear grupo</button>
+    <button onclick="loadGroups()">Recargar</button>
+  </div>
+  <div id="groups"></div>
+</section>
+
+<section class="panel">
+  <h2>Miembros</h2>
+  <div class="row">
+    <input id="m-name" placeholder="Nombre"/>
+    <input id="m-email" placeholder="Email"/>
+    <button onclick="addMember()">Agregar</button>
+    <button onclick="listMembers()">Ver miembros</button>
+  </div>
+  <div id="members"></div>
+</section>
+
+<section class="panel">
+  <h2>Gastos</h2>
+  <div class="row">
+    <input id="e-desc" placeholder="Descripción"/>
+    <input id="e-amount" type="number" placeholder="Monto"/>
+    <select id="e-paidby"></select>
+    <select id="e-strategy">
+      <option value="equal">Igual</option>
+      <option value="percentage">Porcentaje</option>
+      <option value="items">Por ítems</option>
+    </select>
+    <input id="e-params" placeholder='Params JSON (p.ej. {"percentages":{"1":40,"2":30,"3":30}})'/>
+    <button onclick="addExpense()">Registrar</button>
+    <button onclick="listExpenses()">Ver gastos</button>
+    <button onclick="loadBalance()">Balance</button>
+  </div>
+  <div id="expenses"></div>
+  <div id="balance"></div>
+</section>
+
+<section class="panel">
+  <h2>Pagos</h2>
+  <div class="row">
+    <select id="p-from"></select>
+    <select id="p-to"></select>
+    <input id="p-amount" type="number" placeholder="Monto"/>
+    <select id="p-provider">
+      <option value="nequi">Nequi</option>
+      <option value="paypal">PayPal</option>
+      <option value="stripe">Stripe</option>
+    </select>
+    <button onclick="createPayment()">Solicitar pago</button>
+    <button onclick="listPayments()">Ver pagos</button>
+  </div>
+  <div id="payments"></div>
+</section>
+
+<section class="panel">
+  <h2>Reportes y Notificaciones</h2>
+  <div class="row">
+    <button onclick="downloadCsv()">Descargar CSV</button>
+    <button onclick="listNotifications()">Ver notificaciones</button>
+  </div>
+  <div id="notifications"></div>
+</section>
+</main>
+
+<footer>
+  <small>Java 17 + Spring Boot 3 — POC educativa</small>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.git
+target
+**/target
+**/.idea
+**/.vscode
+**/*.iml
+**/.DS_Store
+docs/media/*.gif
